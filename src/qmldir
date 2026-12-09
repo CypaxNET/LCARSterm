@@ -1,0 +1,7 @@
+# @file qmldir
+#
+# @brief Module descriptions of GUI elements.
+# @author Cypax
+
+PageIntro           1.0 page_Intro.qml
+PageMenu            1.0 page_Menu.qml

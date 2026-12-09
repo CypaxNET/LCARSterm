@@ -1,0 +1,35 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/weathericons/clear-day.png</file>
+        <file>resources/weathericons/clear-night.png</file>
+        <file>resources/weathericons/extreme-day-rain.png</file>
+        <file>resources/weathericons/extreme-day-snow.png</file>
+        <file>resources/weathericons/extreme-night-rain.png</file>
+        <file>resources/weathericons/extreme-night-snow.png</file>
+        <file>resources/weathericons/fog-day.png</file>
+        <file>resources/weathericons/fog-night.png</file>
+        <file>resources/weathericons/mostly-clear-day.png</file>
+        <file>resources/weathericons/mostly-clear-night.png</file>
+        <file>resources/weathericons/not-available.png</file>
+        <file>resources/weathericons/overcast-day-drizzle.png</file>
+        <file>resources/weathericons/overcast-day-rain.png</file>
+        <file>resources/weathericons/overcast-day-sleet.png</file>
+        <file>resources/weathericons/overcast-day-snow.png</file>
+        <file>resources/weathericons/overcast-day.png</file>
+        <file>resources/weathericons/overcast-night-drizzle.png</file>
+        <file>resources/weathericons/overcast-night-rain.png</file>
+        <file>resources/weathericons/overcast-night-sleet.png</file>
+        <file>resources/weathericons/overcast-night-snow.png</file>
+        <file>resources/weathericons/overcast-night.png</file>
+        <file>resources/weathericons/partly-cloudy-day-rain.png</file>
+        <file>resources/weathericons/partly-cloudy-day-snow.png</file>
+        <file>resources/weathericons/partly-cloudy-day.png</file>
+        <file>resources/weathericons/partly-cloudy-night-rain.png</file>
+        <file>resources/weathericons/partly-cloudy-night-snow.png</file>
+        <file>resources/weathericons/partly-cloudy-night.png</file>
+        <file>resources/weathericons/thunderstorms-day-hail.png</file>
+        <file>resources/weathericons/thunderstorms-day-rain.png</file>
+        <file>resources/weathericons/thunderstorms-night-hail.png</file>
+        <file>resources/weathericons/thunderstorms-night-rain.png</file>
+    </qresource>
+</RCC>

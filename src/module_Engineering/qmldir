@@ -1,0 +1,7 @@
+# @file qmldir
+#
+# @brief Module descriptions of the engineering GUI page.
+# @author Cypax
+
+module module_Engineering
+PageEngineering     1.0 page_Engineering.qml

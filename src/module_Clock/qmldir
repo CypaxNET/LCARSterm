@@ -1,0 +1,7 @@
+# @file qmldir
+#
+# @brief Module descriptions of Clock GUI page.
+# @author Cypax
+
+module module_Clock
+PageClock           1.0 page_Clock.qml

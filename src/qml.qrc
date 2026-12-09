@@ -1,0 +1,28 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qmldir</file>
+        <file>main.qml</file>
+        <file>page_Intro.qml</file>
+        <file>page_Menu.qml</file>
+        <file>GUI_Templates/page_Template.qml</file>
+        <file>GUI_Templates/qmldir</file>
+        <file>GUI_Templates/nextTimerDisplay.qml</file>
+        <file>GUI_Templates/barText.qml</file>
+        <file>module_Clock/page_Clock.qml</file>
+        <file>module_Clock/qmldir</file>
+        <file>module_MPDClient/page_MPDClient.qml</file>
+        <file>module_MPDClient/qmldir</file>
+        <file>module_WeatherForecast/page_Weather.qml</file>
+        <file>module_WeatherForecast/template_ForecastRow.qml</file>
+        <file>module_WeatherForecast/template_RadarView.qml</file>
+        <file>module_WeatherForecast/qmldir</file>
+        <file>module_Timer/page_Timer.qml</file>
+        <file>module_Timer/qmldir</file>
+        <file>module_Calendar/qmldir</file>
+        <file>module_Calendar/page_Calendar.qml</file>
+        <file>module_Movies/qmldir</file>
+        <file>module_Engineering/qmldir</file>
+        <file>module_Engineering/page_Engineering.qml</file>
+        <file>module_Movies/page_Movies.qml</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,31 @@
+﻿# --- Build-Ausgaben ---
+build-*/
+*.o
+moc_*
+qrc_*
+Makefile*
+.qmake.stash
+revision.h
+*.pro.user*
+
+# --- Lokale Konfiguration (Zugangsdaten, Standort) ---
+*.ini
+*.key
+
+# --- Geschuetzte bzw. ungeklaerte Inhalte (nur lokal) ---
+obsolete/
+src/oldsounds/
+src/images/UFP_Emblem.*
+src/images/space*.jpg
+src/images/icons/
+src/module_WeatherForecast/resources/icons/
+src/noday_*.xml
+
+# --- Lokale Schriften (Lizenz ungeklaert), ausser Antonio (SIL OFL) ---
+src/fonts/*
+!src/fonts/Antonio/
+
+# --- Qt Creator ---
+CMakeLists.txt.user*
+build/
+/src/module_MPDClient/resources/default.svg

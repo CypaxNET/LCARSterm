@@ -1,0 +1,9 @@
+# @file qmldir
+#
+# @brief Module descriptions of GUI templates.
+# @author Cypax
+
+module GUI_Templates
+Page	1.0	page_Template.qml
+NextTimerDisplay	1.0	nextTimerDisplay.qml
+BarText	1.0	barText.qml

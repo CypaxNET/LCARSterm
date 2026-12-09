@@ -1,0 +1,7 @@
+# @file qmldir
+#
+# @brief Module descriptions of MPD Client GUI page.
+# @author Cypax
+
+module module_MPDClient
+PageMPDClient       1.0 page_MPDClient.qml

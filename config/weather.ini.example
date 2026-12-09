@@ -1,0 +1,19 @@
+; weather.ini - weather forecast (Open-Meteo) and precipitation radar (DWD)
+; Copy to weather.ini next to the executable (install.sh does this).
+; Missing keys are written with their default values at the start.
+
+[Weather]
+; location of the forecast and center of the radar image
+Latitude=52.5200
+Longitude=13.4050
+LocationName=Berlin
+; number of forecast days (1..16)
+ForecastDays=10
+
+; precipitation radar of the Deutscher Wetterdienst (Germany only); radius of
+; the shown area around the location in km
+RadarRadiusKm=120
+; time span of the radar animation (minutes before and after now) and step
+RadarPastMinutes=60
+RadarFutureMinutes=60
+RadarStepMinutes=10

@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>fonts/Antonio/lcars/LCARSAntonio-SemiBold.ttf</file>
+        <file>fonts/Antonio/lcars/LCARSAntonio-Bold.ttf</file>
+    </qresource>
+</RCC>

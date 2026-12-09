@@ -1,0 +1,17 @@
+; movies.ini - movie player
+; Copy to movies.ini next to the executable (install.sh does this).
+; Missing keys are written with their default values at the start.
+
+[Movies]
+; movie folder, e.g. a network share mounted via /etc/fstab (see INSTALL.md)
+Path=/mnt/movies
+; file extensions shown as movies
+Extensions=avi,divx,mpg,mpeg,mp4,m4v,mkv,mov,wmv,ogm,vob,ts,flv,webm
+; hardware decoding of mpv: "no" (software), "auto-copy", "v4l2m2m-copy", ...
+; On the Raspberry Pi 3, "no" works best for SD movies.
+Hwdec=no
+; audio output of mpv: empty = automatic; "alsa" on Raspberry Pi OS Lite
+; (uses the default ALSA card, e.g. a USB sound card, see INSTALL.md)
+AudioOutput=alsa
+; volume of the movies 0..100 (saved by the application)
+Volume=80

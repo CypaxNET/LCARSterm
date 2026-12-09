@@ -1,0 +1,16 @@
+; LCARS_terminal.ini - general settings of the LCARS terminal
+; Copy to LCARS_terminal.ini next to the executable (install.sh does this).
+; Note: the application may rewrite this file; comments are then lost.
+
+[Application%20settings]
+; true: full screen without window frame (desktop systems; on the Raspberry Pi
+; with eglfs the application always fills the screen)
+ShowFullscreen=false
+; command for "SELF DESTRUCT" in the main menu (shutdown of the computer);
+; empty: no shutdown. On Linux the user needs sudo rights for it.
+ShutdownCommand=sudo shutdown -h now
+
+[LCARS%20colors]
+; Optional: override LCARS colors, e.g. (names see src/LCARS/LCARS_Theme.cpp)
+;LCARS_COLOR_ORANGE=#CC6600
+;LCARS_COLOR_PAGETITLE=#99CCFF

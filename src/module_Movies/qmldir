@@ -1,0 +1,7 @@
+# @file qmldir
+#
+# @brief Module descriptions of Movies GUI page.
+# @author Cypax
+
+module module_Movies
+PageMovies          1.0 page_Movies.qml

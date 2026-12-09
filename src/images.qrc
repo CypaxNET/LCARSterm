@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/icon_next.svg</file>
+        <file>images/icon_prev.svg</file>
+        <file>images/loading_screen.png</file>
+    </qresource>
+</RCC>

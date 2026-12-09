@@ -1,0 +1,20 @@
+; sound.ini - key sounds and alarm sounds
+; Copy to sound.ini next to the executable (install.sh does this).
+;
+; Empty Command: the sounds are played by Qt Multimedia (Windows, Linux with
+; PulseAudio/PipeWire). Raspberry Pi OS Lite has no sound server: there the
+; sounds are played by an external command, e.g. "play" of the package sox.
+; %volume% is replaced by the volume as factor (0.00 .. 1.00), the file name
+; is appended, then Postfix (optional further arguments). The command is
+; started directly, not by a shell, and always runs in the background
+; (a "&" in Postfix is ignored).
+
+[Sound]
+Command="play -q -V1 -v %volume%"
+Postfix=
+; volume of the key sounds 0..100 (0: no key sounds); alarms always play at 100
+Volume=30
+
+; Windows / desktop Linux with a sound server:
+;Command=
+;Postfix=

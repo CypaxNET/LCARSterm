@@ -1,0 +1,7 @@
+# @file qmldir
+#
+# @brief Module descriptions of Timer GUI page.
+# @author Cypax
+
+module module_Timer
+PageTimer           1.0 page_Timer.qml

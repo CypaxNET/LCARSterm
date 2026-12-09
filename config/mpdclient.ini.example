@@ -1,0 +1,19 @@
+; mpdclient.ini - connection to the Music Player Daemon (MPD)
+; Copy to mpdclient.ini next to the executable (install.sh does this).
+
+[MPD-Client]
+; host name or IP address of the MPD server ("localhost" if MPD runs on this computer)
+Host=localhost
+Port=6600
+ClientName=MPD Client
+; 0: no debug output
+DebugLevel=0
+
+[MP3-settings]
+; music directory of MPD as seen from THIS computer (for the cover images);
+; on the MPD computer itself usually /var/lib/mpd/music/
+ImagePath=/var/lib/mpd/music/
+; songs without a cover of their own (and radio streams): search the cover
+; online at MusicBrainz / Cover Art Archive and iTunes and keep it in a cache.
+; Artist, album and title of the songs are sent to these services.
+OnlineCovers=true

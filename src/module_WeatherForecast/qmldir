@@ -1,0 +1,9 @@
+# @file qmldir
+#
+# @brief Module descriptions of Weather Forecast GUI page.
+# @author Cypax
+
+module module_WeatherForecast
+PageWeather         1.0 page_Weather.qml
+LcarsForecastRow    1.0 template_ForecastRow.qml
+LcarsRadarView      1.0 template_RadarView.qml

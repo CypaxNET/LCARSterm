@@ -1,0 +1,25 @@
+; calendar.ini - calendars shown on the calendar page
+; Copy to calendar.ini next to the executable (install.sh does this).
+;
+; One group per calendar: Calendar0, Calendar1, ... (without gaps).
+; Type: 0 = iCalendar file (ICS, local path or URL), 1 = CalDAV server
+; Color: color of the events (#RRGGBB)
+;
+; Passwords: enter them here in plain text the first time. When the
+; application saves the calendar settings, it stores them encrypted; the key
+; is in calendar.key next to this file (keep both files private, never commit
+; them).
+
+[Calendar0]
+DisplayName=Family
+Type=1
+URL=https://cloud.example.com/remote.php/dav/calendars/USER/family/
+Color=#FF3333
+Username=USER
+Password=SECRET
+
+[Calendar1]
+DisplayName=Holidays
+Type=0
+URL=https://example.com/holidays.ics
+Color=#FFCC00

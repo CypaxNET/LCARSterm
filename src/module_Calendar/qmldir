@@ -1,0 +1,7 @@
+# @file qmldir
+#
+# @brief Module descriptions of Calendar GUI page.
+# @author Cypax
+
+module module_Calendar
+PageCalendar           1.0 page_Calendar.qml
