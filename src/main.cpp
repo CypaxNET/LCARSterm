@@ -35,6 +35,7 @@ Q_IMPORT_QML_PLUGIN(LCARSPlugin)
 #include "module_Calendar/code/CalendarClient.h"
 #include "module_Timer/code/KitchenTimerManager.h"
 #include "module_Movies/code/MovieLibrary.h"
+#include "module_Bluetooth/code/BluetoothManager.h"
 #include "module_Engineering/code/SystemStatus.h"
 #include "LCARS/LCARS_Theme.h"
 #include "LCARS/CoverArtFetcher.h"
@@ -141,6 +142,7 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     KitchenTimerManager::instance()->init(app.applicationDirPath() + "/timers.ini");
     MovieLibrary::instance()->init(app.applicationDirPath() + "/movies.ini");
     SystemStatus::instance()->start();
+    BluetoothManager::instance()->init(app.applicationDirPath() + "/bluetooth.ini");
     // MusicBrainz asks for the name, version and a contact of the application
     CoverArtFetcher::instance()->setUserAgent(QString("LCARSterm/%1 ( https://github.com/CypaxNET/LCARSterm )").arg(VER_STRING));
     CoverArtFetcher::instance()->setEnabled(

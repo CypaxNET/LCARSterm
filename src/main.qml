@@ -183,6 +183,10 @@ ApplicationWindow {
                     ListElement {
                         template: "qrc:///module_Movies/page_Movies.qml"
                         jumpToPages: "MPD Client"
+                    },
+                    ListElement {
+                        template: "qrc:///module_Bluetooth/page_Bluetooth.qml"
+                        jumpToPages: "MPD Client"
                     }
                 ]
             }

@@ -21,6 +21,7 @@ BOOT_DIR="/boot/firmware"
 # --- options ---------------------------------------------------------------
 OPT_UPDATE=0
 OPT_WITH_MPD=0
+OPT_WITH_BLUETOOTH=0
 OPT_NO_SERVICE=0
 OPT_RESOLUTION=""
 OPT_JOBS=2
@@ -34,6 +35,7 @@ Usage: ./install.sh [options]
                         templates and the autostart service
   --update              only update: git pull, build, restart the service
   --with-mpd            also install the Music Player Daemon (MPD) on this computer
+  --with-bluetooth      make this computer a Bluetooth speaker (BlueZ, BlueALSA)
   --resolution WxH      fix the HDMI output resolution, e.g. 1280x720
                         (for large monitors: less work for the GPU)
   --no-service          do not install the autostart service
@@ -48,6 +50,7 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --update)      OPT_UPDATE=1 ;;
         --with-mpd)    OPT_WITH_MPD=1 ;;
+        --with-bluetooth) OPT_WITH_BLUETOOTH=1 ;;
         --no-service)  OPT_NO_SERVICE=1 ;;
         --resolution)  shift; OPT_RESOLUTION="${1:-}" ;;
         --jobs)        shift; OPT_JOBS="${1:-2}" ;;
@@ -115,6 +118,7 @@ install_packages() {
     step "Installing packages"
     local packages=("${PACKAGES_BUILD[@]}" "${PACKAGES_RUNTIME[@]}")
     [[ "${OPT_WITH_MPD}" -eq 1 ]] && packages+=(mpd)
+    [[ "${OPT_WITH_BLUETOOTH}" -eq 1 ]] && packages+=(bluez bluez-alsa-utils)
 
     sudo apt-get update
     # only the packages this distribution knows (names differ slightly between versions)
@@ -133,11 +137,23 @@ install_packages() {
         sudo systemctl enable mpd
         TODO+=("Set the music directory and the audio output in /etc/mpd.conf, then: sudo systemctl restart mpd (see INSTALL.md, section 7)")
     fi
+
+    if [[ "${OPT_WITH_BLUETOOTH}" -eq 1 ]]; then
+        # Raspberry Pi OS Lite: Bluetooth is blocked until unblocked once (kept over a reboot)
+        if command -v rfkill >/dev/null; then
+            sudo rfkill unblock bluetooth
+        fi
+        # bluealsa receives the audio (a2dp-sink), bluealsa-aplay plays it via ALSA
+        sudo systemctl enable bluetooth bluealsa bluealsa-aplay
+    fi
 }
 
 add_groups() {
     step "Adding ${USER} to the groups for display, touch and sound"
-    for g in video render input audio; do
+    local groups=(video render input audio)
+    # control of the Bluetooth adapter (BlueZ over D-Bus)
+    [[ "${OPT_WITH_BLUETOOTH}" -eq 1 ]] && groups+=(bluetooth)
+    for g in "${groups[@]}"; do
         if getent group "$g" >/dev/null; then
             if [[ " $(id -nG "${USER}") " == *" $g "* ]]; then
                 info "already in group $g"

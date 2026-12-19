@@ -24,5 +24,7 @@
         <file>module_Engineering/qmldir</file>
         <file>module_Engineering/page_Engineering.qml</file>
         <file>module_Movies/page_Movies.qml</file>
+        <file>module_Bluetooth/qmldir</file>
+        <file>module_Bluetooth/page_Bluetooth.qml</file>
     </qresource>
 </RCC>

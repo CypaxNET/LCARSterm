@@ -1,0 +1,7 @@
+# @file qmldir
+#
+# @brief Module descriptions of Bluetooth GUI page.
+# @author Cypax
+
+module module_Bluetooth
+PageBluetooth       1.0 page_Bluetooth.qml

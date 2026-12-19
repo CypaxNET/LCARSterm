@@ -49,6 +49,7 @@ sudo systemctl restart lcarsterm
 | *(none)*           | install packages, build, install the configuration templates and the autostart service |
 | `--update`         | only update: `git pull`, build, restart the service                                    |
 | `--with-mpd`       | also install the Music Player Daemon on this computer (see section 7)                  |
+| `--with-bluetooth` | make this computer a Bluetooth speaker (see section 7)                                 |
 | `--resolution WxH` | fix the HDMI resolution, e.g. `1280x720` (see section 6)                               |
 | `--no-service`     | do not install the autostart service                                                   |
 | `--jobs N`         | parallel build jobs (default 2; each needs about 600 MB of memory incl. swap)          |
@@ -130,6 +131,7 @@ the application itself.
 | `sound.ini`          | how the sounds are played and the volume of the touch button sounds                 |
 | `movies.ini`         | movie folder, hardware decoding, audio output and volume of the video player        |
 | `timers.ini`         | *auto* running kitchen timers, kept over a restart                                  |
+| `bluetooth.ini`      | *auto* Bluetooth on or off (page BLUETOOTH)                                         |
 
 The `*.ini` and `*.key` files are excluded from Git (`.gitignore`): they hold
 passwords and the location.
@@ -218,6 +220,39 @@ For the music of a local MPD use `/var/lib/mpd/music` as mount point and
   then `sudo systemctl restart mpd`, and `Host=localhost` in `mpdclient.ini`.
   install.sh enables the MPD service; without the script:
   `sudo systemctl enable --now mpd`.
+
+### Bluetooth speaker
+
+With `--with-bluetooth`, phones and tablets can play their music on the
+terminal (page BLUETOOTH under ENTERTAINMENT). The script installs BlueZ and
+BlueALSA (`bluez`, `bluez-alsa-utils`), unblocks Bluetooth (`rfkill`),
+enables the services `bluetooth`, `bluealsa` and `bluealsa-aplay` and adds
+the user to the group `bluetooth`. The audio is played on the default ALSA
+device, together with MPD and the touch sounds (see "USB sound card as
+default" above).
+
+On the page:
+
+- **02 BLUETOOTH** switches Bluetooth on and off (kept in `bluetooth.ini`;
+  off by default).
+- **03 PAIR NEW DEVICE** makes the terminal visible for 2 minutes. A pairing
+  shows the six digit code, accept it if the device shows the same code. Only
+  then the device is trusted; pairings outside these 2 minutes are rejected.
+- A paired device that is not trusted (e.g. paired with `bluetoothctl`) has to
+  be accepted once when it connects.
+- The paired devices are listed below, select one to remove it.
+- MPD pauses when a device starts to play.
+
+The name the devices see is the host name. Without the script:
+
+```sh
+sudo apt install bluez bluez-alsa-utils
+sudo rfkill unblock bluetooth
+sudo usermod -aG bluetooth $USER    # then log in again / reboot
+```
+
+On a Raspberry Pi 3, WLAN and Bluetooth share one radio: with a lot of WLAN
+traffic the Bluetooth audio may stutter; a network cable helps.
 
 ## 8. Updating
 

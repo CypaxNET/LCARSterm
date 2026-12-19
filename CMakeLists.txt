@@ -90,6 +90,8 @@ qt_add_executable(LCARS_terminal
     src/module_Movies/code/MpvPlayer.cpp
     src/module_Engineering/code/SystemStatus.cpp
     src/module_Engineering/code/SystemStatus.h
+    src/module_Bluetooth/code/BluetoothManager.cpp
+    src/module_Bluetooth/code/BluetoothManager.h
     src/module_Movies/code/MpvPlayer.h
     src/module_WeatherForecast/code/WeatherReport.cpp
     src/module_WeatherForecast/code/WeatherReport.h
@@ -108,7 +110,8 @@ target_include_directories(LCARS_terminal PRIVATE
     # code includes the header by its file name)
     src/module_Timer/code
     src/module_Movies/code
-    src/module_Engineering/code)
+    src/module_Engineering/code
+    src/module_Bluetooth/code)
 
 # QML module "LCARSterm" of the application itself: the C++ objects of the app
 # as QML singletons (src/QmlTypes.h, src/AppInfo.h), import LCARSterm in QML
@@ -122,6 +125,15 @@ target_link_libraries(LCARS_terminal PRIVATE
     Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Network
     Qt6::Multimedia Qt6::Xml Qt6::StateMachine Qt6::QuickControls2 Qt6::Concurrent Qt6::OpenGL
     lcarsplugin mpv)
+
+# Linux: Bluetooth speaker page, BlueZ over D-Bus (without D-Bus: "not available")
+if(UNIX AND NOT APPLE)
+    find_package(Qt6 6.8 COMPONENTS DBus)
+    if(Qt6DBus_FOUND)
+        target_link_libraries(LCARS_terminal PRIVATE Qt6::DBus)
+        target_compile_definitions(LCARS_terminal PRIVATE LCARS_HAVE_BLUEZ)
+    endif()
+endif()
 
 # Windows: network statistics of the engineering page (GetIfTable2)
 if(WIN32)
