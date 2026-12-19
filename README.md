@@ -24,6 +24,9 @@ known from Star Trek, made for a **Raspberry Pi** running in your kitchen: music
   server (e.g. Nextcloud) or ICS files
 - **Weather:** forecast for several days and a rain radar that shows any upcoming rain on its way to you, data by [Open-Meteo](https://open-meteo.com/)
 - **Movies:** a video player for a folder or network share of movies, with options to play single files or whole folders in order or randomly
+- **Bluetooth speaker:** the Pi plays music from a phone; new devices are
+  paired only on request and with a confirmation on the screen, so the
+  neighbours stay out of the kitchen
 - **System status:** CPU temperature and load, memory, network traffic and the state of all subsystems, as any self-respecting engineering station should have
 
 <p>

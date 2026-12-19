@@ -32,7 +32,7 @@
  * When a number is increased, all numbers behind it are reset to 0.
  */
 #define VER_MAJOR                   3
-#define VER_FEATURE                 0
+#define VER_FEATURE                 1
 #define VER_MINOR                   0
 #define VER_FIX                     0
 
