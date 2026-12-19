@@ -3,7 +3,7 @@
 *
 * @brief GUI page with the state of the computer (temperature, CPU load,
 * memory, file system, uptime, network traffic) and of the subsystems of the
-* application (network, MPD, calendar, weather, movies, software).
+* application (network, MPD, calendar, weather, movies, Bluetooth, software).
 *
 * The layout is drawn on a grid of 1600 x 900 units, scaled to the page size
 * (sx(), sy()).
@@ -83,7 +83,7 @@ Page { // pageEngineering
     // other (as the buttons of the main menu); until then the footer of the
     // frame follows directly below "SUBSYSTEMS".
     property int shownSubsystems: 0
-    readonly property int subsystemCount: 6
+    readonly property int subsystemCount: Bluetooth.supported ? 7 : 6
 
     onVisibleChanged: {
         if (pageEngineering.visible) {
@@ -599,7 +599,7 @@ Page { // pageEngineering
         LcarsElbow {
             id: subsystemsElbow
             width: parent.width
-            height: pageEngineering.sy(100)
+            height: pageEngineering.sy(80)
             isMirrored: true
             bendRadius: pageEngineering.sy(20)  // inner radius; the outer one is twice as large
             rowHeight: pageEngineering.rowHeight
@@ -670,9 +670,23 @@ Page { // pageEngineering
                 state: ok ? "ONLINE" : "OFFLINE"
                 detail: ok ? "MOVIE FOLDER AVAILABLE" : "NO MOVIE FOLDER (SEE MOVIES.INI)"
             }
+            // only where BlueZ is available (not on Windows)
             SubsystemRow {
                 width: parent.width
-                visible: pageEngineering.shownSubsystems > 5
+                visible: Bluetooth.supported && (pageEngineering.shownSubsystems > 5)
+                height: pageEngineering.sy(70)
+                name: "Bluetooth"
+                ok: Bluetooth.available
+                neutral: Bluetooth.available && !Bluetooth.powered
+                state: !Bluetooth.available ? "OFFLINE" : (Bluetooth.powered ? "ONLINE" : "OFF")
+                detail: !Bluetooth.available ? "BLUEZ NOT AVAILABLE"
+                        : (!Bluetooth.powered ? "SWITCHED OFF"
+                        : ((Bluetooth.connectedName !== "") ? ("CONNECTED WITH " + Bluetooth.connectedName)
+                        : (Bluetooth.deviceCount + " PAIRED DEVICES")))
+            }
+            SubsystemRow {
+                width: parent.width
+                visible: pageEngineering.shownSubsystems > (Bluetooth.supported ? 6 : 5)
                 height: pageEngineering.sy(70)
                 name: "Software"
                 neutral: true
