@@ -141,13 +141,6 @@ Page { // pageBluetooth
             }
         }
 
-        LcarsBar {
-            width: Math.round(pageBluetooth.width * 0.08)
-            height: pageBluetooth.rowHeight
-            colorA: Lcars.colorInactive
-            colorB: Lcars.colorInactiveLight
-        }
-
         LcarsCap {
             id: rowTopEndcap
             width: pageBluetooth.width - x
@@ -239,8 +232,8 @@ Page { // pageBluetooth
             y: pairButton.y + pairButton.height + pageBluetooth.vertSpacing
             width: parent.width
             height: devicesButton.y - y - pageBluetooth.vertSpacing
-            colorA: Lcars.colorInactive
-            colorB: Lcars.colorInactiveLight
+            colorA: Lcars.colorInactiveLight
+            colorB: Lcars.colorInactive
         }
 
         // the brace of the device list is attached to it (in the middle of the list)
@@ -259,8 +252,8 @@ Page { // pageBluetooth
             y: devicesButton.y + devicesButton.height + pageBluetooth.vertSpacing
             width: parent.width
             height: leftColumn.height - y
-            colorA: Lcars.colorInactive
-            colorB: Lcars.colorInactiveLight
+            colorA: Lcars.colorInactiveLight
+            colorB: Lcars.colorInactive
         }
     }
 
