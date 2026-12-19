@@ -44,6 +44,9 @@ Page { // pageBluetooth
                                               : Bluetooth.trackTitle
     }
 
+    // the list of the paired devices is shown after a touch on "04 DEVICES"
+    property bool devicesShown: false
+
     readonly property bool remoteControlEnabled: Bluetooth.powered && (Bluetooth.connectedName !== "")
 
     // color of an element of the remote control: grey while it cannot be used
@@ -243,9 +246,10 @@ Page { // pageBluetooth
             width: parent.width
             height: pageBluetooth.buttonHeight
             text: "04 DEVICES"
-            activeColorA: Lcars.colorViolet
-            activeColorB: Lcars.colorVioletLight
+            activeColorA: Lcars.colorVioletLight
+            activeColorB: Lcars.colorViolet
             enabled: Bluetooth.available
+            onActivated: pageBluetooth.devicesShown = !pageBluetooth.devicesShown
         }
 
         LcarsBar {
@@ -497,6 +501,7 @@ Page { // pageBluetooth
 
     LcarsListBrace {
         id: listBrace
+        visible: pageBluetooth.devicesShown
         x: pageBluetooth.colWidth + pageBluetooth.horzSpacing
         y: deviceList.y
         width: Math.round(pageBluetooth.colWidth * 0.28)
@@ -515,7 +520,8 @@ Page { // pageBluetooth
 
         x: listBrace.x + listBrace.width + pageBluetooth.horzSpacing
         y: pageBluetooth.sy(480)
-        width: pageBluetooth.sx(660)
+        width: pageBluetooth.sx(560)
+        visible: pageBluetooth.devicesShown
         enabled: Bluetooth.available && Bluetooth.powered
 
         maxBtnCount: 4
@@ -526,8 +532,8 @@ Page { // pageBluetooth
                                - pageBluetooth.vertSpacing * (maxBtnCount + 1)) / maxBtnCount)
         horzSpacing: pageBluetooth.horzSpacing
         vertSpacing: pageBluetooth.vertSpacing
-        controlButtonColor1: deviceList.enabled ? Lcars.colorLavenderLight : Lcars.colorInactiveLight
-        controlButtonColor2: deviceList.enabled ? Lcars.colorLavender : Lcars.colorInactive
+        controlButtonColor1: deviceList.enabled ? Lcars.colorViolet : Lcars.colorInactive
+        controlButtonColor2: deviceList.enabled ? Lcars.colorVioletLight : Lcars.colorInactiveLight
         selectedColor1: Lcars.colorOrange
         selectedColor2: Lcars.colorOrangeLight
 
@@ -538,7 +544,7 @@ Page { // pageBluetooth
     // options of the selected device: brace, its address, "REMOVE THIS DEVICE"
     Row {
         id: deviceOptions
-        visible: deviceList.enabled && (deviceList.selectedItemIndex >= 0) && (deviceList.selectedItem !== null)
+        visible: pageBluetooth.devicesShown && deviceList.enabled && (deviceList.selectedItemIndex >= 0) && (deviceList.selectedItem !== null)
         x: deviceList.x + deviceList.width + pageBluetooth.horzSpacing
         width: pageBluetooth.width - x
         height: deviceList.btnHeight * 2 + pageBluetooth.vertSpacing
@@ -570,8 +576,8 @@ Page { // pageBluetooth
                     anchors.verticalCenter: parent.verticalCenter
                     height: deviceList.btnHeight
                     width: optionsBrace.barWidth + pageBluetooth.horzSpacing * 2
-                    colorA: deviceList.selectedColor1
-                    colorB: deviceList.selectedColor2
+                    colorA: deviceList.selectedColor2
+                    colorB: deviceList.selectedColor1
                 }
             }
         }
