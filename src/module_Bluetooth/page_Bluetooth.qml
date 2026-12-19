@@ -522,7 +522,8 @@ Page { // pageBluetooth
         y: pageBluetooth.sy(480)
         width: pageBluetooth.sx(560)
         visible: pageBluetooth.devicesShown
-        enabled: Bluetooth.available && Bluetooth.powered
+        // also usable while Bluetooth is off: devices can be removed then too
+        enabled: Bluetooth.available
 
         maxBtnCount: 4
         numberOfLeadingZeros: 3
