@@ -183,10 +183,6 @@ ApplicationWindow {
                     ListElement {
                         template: "qrc:///module_Movies/page_Movies.qml"
                         jumpToPages: "MPD Client"
-                    },
-                    ListElement {
-                        template: "qrc:///module_Bluetooth/page_Bluetooth.qml"
-                        jumpToPages: "MPD Client"
                     }
                 ]
             }
@@ -205,6 +201,10 @@ ApplicationWindow {
                 lm_PageGroups.get(0).pages.append( {"template":"qrc:///module_Clock/page_Clock.qml", "jumpToPages":"Calendar|Timer|MPD Client|Movies"} )
                 lm_PageGroups.get(0).pages.append( {"template":"qrc:///module_Calendar/page_Calendar.qml", "jumpToPages":"Clock|MPD Client"} )
                 lm_PageGroups.get(0).pages.append( {"template":"qrc:///module_Engineering/page_Engineering.qml", "jumpToPages":"Clock|Calendar|Weather|MPD Client|Movies"} )
+                // only if built with BlueZ (Linux), not on Windows
+                if (Bluetooth.supported) {
+                    lm_PageGroups.get(1).pages.append( {"template":"qrc:///module_Bluetooth/page_Bluetooth.qml", "jumpToPages":"MPD Client"} )
+                }
             }
 
 

@@ -250,8 +250,8 @@ Page { // pageBluetooth
             width: parent.width
             height: pageBluetooth.buttonHeight
             text: "04 DEVICES"
-            activeColorA: Lcars.colorBlue
-            activeColorB: Lcars.colorBlueLight
+            activeColorA: Lcars.colorViolet
+            activeColorB: Lcars.colorVioletLight
             enabled: Bluetooth.available
         }
 

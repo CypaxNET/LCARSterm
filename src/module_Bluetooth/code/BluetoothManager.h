@@ -39,6 +39,7 @@ class BluetoothManager : public QObject
   QML_NAMED_ELEMENT(Bluetooth)
   QML_SINGLETON
 
+  Q_PROPERTY(bool supported READ supported CONSTANT)                         ///< built with BlueZ (Linux)
   Q_PROPERTY(bool available READ available NOTIFY stateChanged)
   Q_PROPERTY(bool powered READ powered NOTIFY stateChanged)
   Q_PROPERTY(QString name READ name NOTIFY stateChanged)                     ///< name the devices see (host name)
@@ -67,6 +68,11 @@ public:
   /** Reads bluetooth.ini, connects to BlueZ, registers the agent. */
   void init(const QString& iniFilePath);
 
+#ifdef LCARS_HAVE_BLUEZ
+  bool supported() const        { return true; }
+#else
+  bool supported() const        { return false; }
+#endif
   bool available() const        { return m_bAvailable; }
   bool powered() const          { return m_bPowered; }
   QString name() const          { return m_Name; }

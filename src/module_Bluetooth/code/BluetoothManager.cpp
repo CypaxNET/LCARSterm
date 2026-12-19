@@ -316,6 +316,14 @@ void BluetoothManager::onPropertiesChanged(const QString& interface, const QVari
   {
     properties.insert(it.key(), it.value());
   }
+  // the adapter is not visible any more (e.g. switched off by another program)
+  if (m_bPairing && (interface == IF_ADAPTER) && (message.path() == m_AdapterPath)
+      && changed.contains("Discoverable") && !changed.value("Discoverable").toBool())
+  {
+    m_bPairing = false;
+    m_PairingTimer.stop();
+    emit stateChanged();
+  }
   for (const QString& name : invalidated)
   {
     properties.remove(name);
@@ -345,8 +353,10 @@ void BluetoothManager::update()
   m_bPowered = powered;
   m_Name = name;
 
-  // the pairing mode ended outside (adapter switched off, visibility timeout)
-  if (m_bPairing && (!powered || !adapter.value("Discoverable").toBool()))
+  // the pairing mode ended outside: adapter switched off (an end of the
+  // visibility is handled in onPropertiesChanged(): here the cached value can
+  // still be the old one right after startPairing())
+  if (m_bPairing && !powered)
   {
     m_bPairing = false;
     m_PairingTimer.stop();
