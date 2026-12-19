@@ -15,6 +15,8 @@
 #include <QDBusInterface>
 #include <QDBusMetaType>
 #include <QDBusPendingCall>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 #include <QDBusReply>
 #include <QDBusServiceWatcher>
 #include <QDBusVariant>
@@ -527,7 +529,17 @@ void BluetoothManager::removeDevice(int index)
   }
   QDBusMessage call = QDBusMessage::createMethodCall(BLUEZ, m_AdapterPath, IF_ADAPTER, "RemoveDevice");
   call << QVariant::fromValue(QDBusObjectPath(m_Devices.at(index).path));
-  QDBusConnection::systemBus().asyncCall(call);
+  auto* pWatcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call), this);
+  connect(pWatcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* pCall)
+  {
+    QDBusPendingReply<> reply = *pCall;
+    if (reply.isError())
+    {
+      qWarning() << "Bluetooth: removing the device failed:" << reply.error().name() << reply.error().message();
+      emit removeDeviceFailed();
+    }
+    pCall->deleteLater();
+  });
 }
 
 void BluetoothManager::callPlayer(const QString& method)

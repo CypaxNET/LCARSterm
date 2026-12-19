@@ -114,6 +114,8 @@ signals:
   void requestChanged();
   /** a device has started to stream audio (e.g. to pause the MPD) */
   void streamStarted();
+  /** BlueZ has refused to remove a device */
+  void removeDeviceFailed();
 
 private:
   explicit BluetoothManager(QObject* pParent = nullptr);

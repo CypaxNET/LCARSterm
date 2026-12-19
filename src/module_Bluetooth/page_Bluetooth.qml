@@ -61,6 +61,9 @@ Page { // pageBluetooth
             deviceList.setItemCount(Bluetooth.deviceCount)
         }
         // a device starts to play: the music of the MPD would play along
+        function onRemoveDeviceFailed() {
+            SoundPlayer.play("/sounds/denybeep4.wav")
+        }
         function onStreamStarted() {
             if (MPDClient.getStatusPlayState() === 2) {
                 MPDClient.pause(true)
@@ -607,8 +610,9 @@ Page { // pageBluetooth
             LcarsBar {
                 width: parent.width
                 height: deviceList.btnHeight
-                colorA: Lcars.colorPurple
-                colorB: Lcars.colorPurpleLight
+                // BlueZ removes devices only while the adapter is switched on
+                colorA: Bluetooth.powered ? Lcars.colorPurple : Lcars.colorInactive
+                colorB: Bluetooth.powered ? Lcars.colorPurpleLight : Lcars.colorInactiveLight
                 Text {
                     anchors.fill: parent
                     anchors.leftMargin: parent.width * 0.06
@@ -621,6 +625,7 @@ Page { // pageBluetooth
                 }
                 MouseArea {
                     anchors.fill: parent
+                    enabled: Bluetooth.powered
                     onClicked: {
                         SoundPlayer.play("/sounds/computerbeep_41.wav")
                         Bluetooth.removeDevice(deviceList.selectedItemIndex)
