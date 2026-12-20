@@ -78,6 +78,16 @@ You can do these steps by hand as well:
 2. **Groups:** the user is added to `video`, `render`, `input` and `audio`
    (display, touch, sound).
 
+   **Shutdown:** the button "SELF DESTRUCT" of the menu runs `sudo shutdown -h now`. Newer
+   images do not allow `sudo` without password, so only the shutdown is
+   allowed without password:
+
+   ```sh
+   echo "$USER ALL=(root) NOPASSWD: /usr/sbin/shutdown" | sudo tee /etc/sudoers.d/020_lcarsterm-shutdown
+   sudo chmod 440 /etc/sudoers.d/020_lcarsterm-shutdown
+   sudo visudo -c
+   ```
+
 3. **Build**
    
    ```sh
@@ -271,6 +281,7 @@ cd ~/LCARSterm
 | No touch                                   | user in the group `input`; `cat /proc/bus/input/devices` shows the controller                   |
 | No key sounds                              | `sox` installed? `play /usr/share/sounds/alsa/Front_Center.wav` (package `alsa-utils`)          |
 | No movie sound                             | `AudioOutput=alsa` in `movies.ini`, default ALSA card (section 7)                               |
+| App closes on SELF DESTRUCT, the Pi keeps running | log shows "a password is required": sudoers rule for `shutdown` missing (section 3)        |
 | Build aborts (out of memory)               | `./install.sh --jobs 1` or more swap                                                            |
 | Start manually for testing                 | `sudo systemctl stop lcarsterm`, then in `build/`: `QT_QPA_PLATFORM=eglfs ./LCARS_terminal`     |
 

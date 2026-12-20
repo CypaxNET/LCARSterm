@@ -166,6 +166,31 @@ add_groups() {
     done
 }
 
+# The terminal shuts the system down with "sudo shutdown -h now" (see
+# LCARS_terminal.ini). Newer images set up the user with cloud-init, without
+# the rule "sudo without password" of older images: allow only the shutdown.
+allow_shutdown() {
+    step "Allowing ${USER} to shut down the system"
+    local file="/etc/sudoers.d/020_lcarsterm-shutdown"
+    local rule="${USER} ALL=(root) NOPASSWD: /usr/sbin/shutdown"
+    if sudo test -e "${file}" && sudo grep -qxF "${rule}" "${file}"; then
+        info "already allowed (${file})"
+        return
+    fi
+    local tmp
+    tmp="$(mktemp)"
+    echo "${rule}" > "${tmp}"
+    # a faulty file in /etc/sudoers.d/ would lock sudo: check it first
+    if sudo visudo -cqf "${tmp}"; then
+        sudo install -m 0440 -o root -g root "${tmp}" "${file}"
+        info "created ${file}"
+    else
+        warn "sudoers rule could not be checked, not installed"
+        TODO+=("Allow '${USER}' to run /usr/sbin/shutdown without password (see INSTALL.md)")
+    fi
+    rm -f "${tmp}"
+}
+
 # --- build -----------------------------------------------------------------
 check_memory() {
     local mem_kb swap_kb
@@ -290,6 +315,7 @@ if [[ "${OPT_UPDATE}" -eq 1 ]]; then
 else
     install_packages
     add_groups
+    allow_shutdown
     build
     install_config
     configure_display
