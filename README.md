@@ -5,7 +5,10 @@ Greetings, crew member, and welcome aboard the **LCARS Terminal!**
 This is a touch screen application in the style of the LCARS computer interface
 known from Star Trek, made for a **Raspberry Pi** running in your kitchen: music or movies while cooking and baking, timers for the cake in the oven, and a glance at the calendar and the weather. All without getting flour on your phone.
 
-![Main menu](docs/screenshots/menu.png)
+<p>
+  <img src="docs/pictures/kitchen-pi.jpg" alt="LCARS Terminal in my kitchen" width="49%">
+  <img src="docs/pictures/modern-lcars.jpg" alt="LCARS Terminal with 7-inch display" width="49%">
+</p>
 
 - [Installation guide](INSTALL.md)
 - [The project's history on cypax.net](https://www.cypax.net/projects/kitchen_computer)
@@ -30,6 +33,10 @@ known from Star Trek, made for a **Raspberry Pi** running in your kitchen: music
 - **System status:** CPU temperature and load, memory, network traffic and the state of all subsystems, as any self-respecting engineering station should have
 
 <p>
+  <img src="docs/screenshots/menu.png" alt="Main menu" width="49%">
+  <img src="docs/screenshots/status.png" alt="System status" width="49%">
+</p>
+<p>
   <img src="docs/screenshots/timer.png" alt="Kitchen timer" width="49%">
   <img src="docs/screenshots/clock.png" alt="Clock" width="49%">
 </p>
@@ -40,9 +47,6 @@ known from Star Trek, made for a **Raspberry Pi** running in your kitchen: music
 <p>
   <img src="docs/screenshots/movies.jpg" alt="Movies" width="49%">
   <img src="docs/screenshots/weather.png" alt="Weather" width="49%">
-</p>
-<p>
-  <img src="docs/screenshots/status.png" alt="System status" width="49%">
 </p>
 
 ## Hardware
