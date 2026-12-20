@@ -34,7 +34,7 @@
 #define VER_MAJOR                   3
 #define VER_FEATURE                 1
 #define VER_MINOR                   0
-#define VER_FIX                     0
+#define VER_FIX                     1
 
 #define VER_STRINGIFY2(x)           #x
 #define VER_STRINGIFY(x)            VER_STRINGIFY2(x)
